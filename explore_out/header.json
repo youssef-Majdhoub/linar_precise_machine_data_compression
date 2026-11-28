@@ -1,0 +1,500 @@
+{
+ "Header": {
+  "Version": {
+   "outputFileFormatVersion": "0.6",
+   "RecorderVersion": null
+  },
+  "Format": "DEFAULT",
+  "MachineInfo": {
+   "MachineName": "MYMACHINE",
+   "CFCard": "MYCFCARD"
+  },
+  "JobDescription": [
+   "\"TriggersOn\":",
+   "\"TriggersOff\":"
+  ],
+  "SignalListHFData": [
+   {
+    "Name": "Cycle",
+    "Type": "INTEGER",
+    "Axis": "CYCLE",
+    "Address": "CYCLE"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "DES_POS|1"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "DES_POS|2"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "DES_POS|3"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "DES_POS|4"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "DES_POS|5"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "DES_POS|6"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "DES_POS|7"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "TORQUE|1"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "TORQUE|2"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "TORQUE|3"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "TORQUE|4"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "TORQUE|5"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "TORQUE|6"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "TORQUE|7"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "LOAD|1"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "LOAD|2"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "LOAD|3"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "B1",
+    "Address": "LOAD|4"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "SP1",
+    "Address": "LOAD|5"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "C1",
+    "Address": "LOAD|6"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "MAG1",
+    "Address": "LOAD|7"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC2_POS|1"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC2_POS|2"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC2_POS|3"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC2_POS|4"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC2_POS|5"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC2_POS|6"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC2_POS|7"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "CTRL_DIFF|1"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "CTRL_DIFF|2"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "CTRL_DIFF|3"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "CTRL_DIFF|4"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "CTRL_DIFF|5"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "CTRL_DIFF|6"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "CTRL_DIFF|7"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC1_POS|1"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC1_POS|2"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC1_POS|3"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC1_POS|4"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC1_POS|5"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC1_POS|6"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC1_POS|7"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC_POS|1"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC_POS|2"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC_POS|3"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC_POS|4"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC_POS|5"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC_POS|6"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC_POS|7"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "CMD_SPEED|1"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "CMD_SPEED|2"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "CMD_SPEED|3"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "B1",
+    "Address": "CMD_SPEED|4"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "SP1",
+    "Address": "CMD_SPEED|5"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "C1",
+    "Address": "CMD_SPEED|6"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "MAG1",
+    "Address": "CMD_SPEED|7"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "CTRL_DIFF2|1"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "CTRL_DIFF2|2"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "CTRL_DIFF2|3"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "CTRL_DIFF2|4"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "CTRL_DIFF2|5"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "CTRL_DIFF2|6"
+   },
+   {
+    "Name": "ControlDiff2",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "CTRL_DIFF2|7"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "CURRENT|1"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "CURRENT|2"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "CURRENT|3"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "B1",
+    "Address": "CURRENT|4"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "SP1",
+    "Address": "CURRENT|5"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "C1",
+    "Address": "CURRENT|6"
+   },
+   {
+    "Name": "Current",
+    "Type": "STRING",
+    "Axis": "MAG1",
+    "Address": "CURRENT|7"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "POWER|1"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "POWER|2"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "POWER|3"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "B1",
+    "Address": "POWER|4"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "SP1",
+    "Address": "POWER|5"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "C1",
+    "Address": "POWER|6"
+   },
+   {
+    "Name": "Power",
+    "Type": "STRING",
+    "Axis": "MAG1",
+    "Address": "POWER|7"
+   }
+  ],
+  "SignalListLFData": [],
+  "FileID": {
+   "Previous": null,
+   "Actual": "/data/dataoutput/JOB2020-07-13T07_07_44.967.0.json",
+   "Next": "/data/dataoutput/JOB2020-07-13T07_07_44.967.1.json",
+   "Number": 0
+  },
+  "TimeStamp": "2020-07-13T07:11:13.862Z",
+  "CycleTimeMs": 0,
+  "Initial": {
+   "Time": "2020-07-13T07:11:13.865Z[Etc/UTC]",
+   "HFProbeCounter": -1
+  }
+ }
+}

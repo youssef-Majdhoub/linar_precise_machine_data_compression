@@ -1,0 +1,489 @@
+File: C:\Users\medbe\OneDrive\Bureau\personal_project\linar_precise_machine_data_compression\w35nf2fw5m-1\Part 1 HF-dataset\2kW.json
+
+===== 1. TOP LEVEL =====
+  Header: dict -> {"Version": {"outputFileFormatVersion": "0.6", "RecorderVersion": null}, "Format": "DEFAULT", "MachineInfo": {"MachineName": "MYMACHINE", "CFCard": "MYCFCARD"}, "JobDescription": ["\"TriggersOn\":", "...
+  Payload: list of 2895 messages
+
+  FULL HEADER (8972 characters, also saved to header.json); first 6000 characters:
+{
+ "Header": {
+  "Version": {
+   "outputFileFormatVersion": "0.6",
+   "RecorderVersion": null
+  },
+  "Format": "DEFAULT",
+  "MachineInfo": {
+   "MachineName": "MYMACHINE",
+   "CFCard": "MYCFCARD"
+  },
+  "JobDescription": [
+   "\"TriggersOn\":",
+   "\"TriggersOff\":"
+  ],
+  "SignalListHFData": [
+   {
+    "Name": "Cycle",
+    "Type": "INTEGER",
+    "Axis": "CYCLE",
+    "Address": "CYCLE"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "DES_POS|1"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "DES_POS|2"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "DES_POS|3"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "DES_POS|4"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "DES_POS|5"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "DES_POS|6"
+   },
+   {
+    "Name": "CommandedAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "DES_POS|7"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "TORQUE|1"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "TORQUE|2"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "TORQUE|3"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "TORQUE|4"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "TORQUE|5"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "TORQUE|6"
+   },
+   {
+    "Name": "Torque",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "TORQUE|7"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "LOAD|1"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "LOAD|2"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "LOAD|3"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "B1",
+    "Address": "LOAD|4"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "SP1",
+    "Address": "LOAD|5"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "C1",
+    "Address": "LOAD|6"
+   },
+   {
+    "Name": "Load",
+    "Type": "STRING",
+    "Axis": "MAG1",
+    "Address": "LOAD|7"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC2_POS|1"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC2_POS|2"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC2_POS|3"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC2_POS|4"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC2_POS|5"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC2_POS|6"
+   },
+   {
+    "Name": "Encoder2Position",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC2_POS|7"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "CTRL_DIFF|1"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "CTRL_DIFF|2"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "CTRL_DIFF|3"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "CTRL_DIFF|4"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "CTRL_DIFF|5"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "CTRL_DIFF|6"
+   },
+   {
+    "Name": "ControlDiff",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "CTRL_DIFF|7"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC1_POS|1"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC1_POS|2"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC1_POS|3"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC1_POS|4"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC1_POS|5"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC1_POS|6"
+   },
+   {
+    "Name": "Encoder1Position",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC1_POS|7"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "X1",
+    "Address": "ENC_POS|1"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Y1",
+    "Address": "ENC_POS|2"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "Z1",
+    "Address": "ENC_POS|3"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "B1",
+    "Address": "ENC_POS|4"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "SP1",
+    "Address": "ENC_POS|5"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "C1",
+    "Address": "ENC_POS|6"
+   },
+   {
+    "Name": "ActualAxisPosition",
+    "Type": "DOUBLE",
+    "Axis": "MAG1",
+    "Address": "ENC_POS|7"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "X1",
+    "Address": "CMD_SPEED|1"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "Y1",
+    "Address": "CMD_SPEED|2"
+   },
+   {
+    "Name": "CommandedSpeed",
+    "Type": "STRING",
+    "Axis": "Z1",
+    "Address": "CMD_SPEED|3"
+   },
+   {
+
+===== 2. MESSAGE KINDS IN Payload (key set -> count) =====
+     1958 x ('HFData',)
+      384 x ('HFCallEvent',)
+      553 x ('HFBlockEvent',)
+
+===== 3. SAMPLE MATRIX =====
+  packets: 1958   samples per packet: min 1, median 61, max 110   unreadable: 0
+  channel counts per sample: {78: 1958}  -> using C = 78
+  matrix: 112262 samples x 78 channels   duration at dt=0.002: 224.5 s
+
+===== 4. CHANNEL NAMES (lists of strings found outside Payload) =====
+  /Header/JobDescription: 2 strings, first: ['"TriggersOn":', '"TriggersOff":']
+  none with length 78: columns will be called c0..c77. Look in the STRUCTURE section of report.txt for a header.
+
+===== 5. COLUMNS =====
+idx name                                 min         max        std   uniq const%      step   up% sgn
+  0 c0                             2.778e+04     1.4e+05   3.24e+04 112262    0.0         1   100 n
+  1 c1                                  -361       120.3        113  18908   80.2     1e-06    10 Y
+  2 c2                                -82.27       65.73       40.5  45583   37.0     1e-06    33 Y
+  3 c3                                 303.2         614         96   7749   90.4     1e-06     2 n
+  4 c4                                     0       1e-05   1.93e-06      2  100.0     1e-05     0 n
+  5 c5                            -3.487e+05   1.014e+07   3.32e+06  98817   11.8    0.0187    88 Y
+  6 c6                                     0     0.00035   6.77e-05     11  100.0     1e-05     0 n
+  7 c7                                 112.5       157.5       13.5   2212   98.0     1e-05     1 n
+  8 c8                                -39.02       28.16       3.06   3960    5.5    0.0041    50 Y
+  9 c9                                -13.48       15.88       2.11   3213    3.8   0.00357    42 Y
+ 10 c10                               -35.45       16.55       2.19   3404   10.5   0.00531    49 Y
+ 11 c11                               -0.675     -0.4571      0.028     42   30.5   0.00531    37 Y
+ 12 c12                               -80.85          40       4.71   3237   17.1   0.00641    49 Y
+ 13 c13                              -0.7173           0      0.117     70   44.4   0.00475    28 Y
+ 14 c14                               -2.247       2.074      0.329   2976   35.8  0.000637    32 Y
+ 15 c15                                    0       57.81       4.52   2076   52.4    0.0061    24 n
+ 16 c16                                    0       27.54       1.81   1679   51.5    0.0061    24 n
+ 17 c17                              0.04272       47.59       2.55   2313   54.9    0.0061    22 n
+ 18 c18                                0.592      0.8667     0.0357     44   61.3    0.0061    19 n
+ 19 c19                                    0         100         28   7717   53.4    0.0061    25 n
+ 20 c20                                    0       1.099      0.178     64   72.9    0.0061    14 n
+ 21 c21                              0.04883          21       1.58   1650   65.3    0.0061    17 n
+ 22 c22                                 -361       120.2        113  21216   58.0   6.1e-05    21 Y
+ 23 c23                               -82.27       65.73       40.5  67806   27.6   6.1e-05    38 Y
+ 24 c24                                303.1         614         96  12130   41.2     1e-06    26 n
+ 25 c25                             -1.1e-05     1.1e-05   5.31e-06      3   69.3   1.1e-05    15 Y
+ 27 c27                             -1.6e-05    0.000353   6.75e-05     73   87.4     2e-06     6 Y
+ 28 c28                                112.5       157.5       13.5   2455   85.3     5e-06     7 n
+ 29 c29                              -0.1641      0.1649     0.0149   6693   23.5     1e-06    41 Y
+ 30 c30                             -0.08782     0.08769    0.00703   7192   13.2     1e-06    47 Y
+ 31 c31                             -0.09839     0.09907    0.00975   5712   19.9     1e-06    45 Y
+ 32 c32                                6e-06     1.6e-05    1.1e-06     10   67.6     1e-06    16 n
+ 33 c33                               -1.334      0.4101      0.021    424   98.6     1e-05     1 Y
+ 34 c34                            -0.000195     2.8e-05   2.98e-06    111   56.8     1e-06    22 Y
+ 35 c35                            -0.004189    0.003399   0.000239   2085   57.0     1e-06    21 Y
+ 36 c36                                 -361       120.3        113  23119   23.5   1.5e-05    36 Y
+ 37 c37                               -82.27       65.73       40.5  71388   13.2   1.5e-05    45 Y
+ 38 c38                                303.2         614         96  12432   19.9     1e-06    33 n
+ 39 c39                             -1.4e-05       3e-06   1.78e-06      7   67.6     2e-06    16 Y
+ 40 c40                           -3.977e+05   9.746e+06   3.21e+06 100133    9.2  0.000686    90 Y
+ 41 c41                             -1.8e-05    0.000351   6.76e-05    118   56.8     1e-06    21 Y
+ 42 c42                                112.5       157.5       13.5   2751   57.0     1e-06    21 n
+ 43 c43                                 -361       120.3        113  23119   23.5   1.5e-05    36 Y
+ 44 c44                               -82.27       65.73       40.5  71388   13.2   1.5e-05    45 Y
+ 45 c45                                303.2         614         96  12432   19.9     1e-06    33 n
+ 46 c46                             -1.4e-05       3e-06   1.78e-06      7   67.6     2e-06    16 Y
+ 47 c47                           -3.977e+05   9.746e+06   3.21e+06 100133    9.2  0.000686    90 Y
+ 48 c48                             -1.8e-05    0.000351   6.76e-05    118   56.8     1e-06    21 Y
+ 49 c49                                112.5       157.5       13.5   2751   57.0     1e-06    21 n
+ 50 c50                                 -940         940        104  22767   23.2     1e-06    41 Y
+ 51 c51                               -474.3       249.2       28.8  25584   13.1     1e-06    47 Y
+ 52 c52                                -1115        1115       96.8  15230   19.2     1e-06    46 Y
+ 53 c53                            -0.000805    0.000524   4.92e-05     14   67.6   6.6e-05    16 Y
+ 54 c54                               -3.289       6e+04   2.05e+04   1864   97.0     1e-06     2 Y
+ 55 c55                             -0.03091    0.000656   0.000239    139   47.8   2.6e-05    26 Y
+ 56 c56                               -56.42       56.45       5.77   2736   57.0     1e-05    21 Y
+ 57 c57                               -4.199       4.199      0.462  16335   23.5     1e-06    41 Y
+ 58 c58                               -2.104         1.1      0.128  17790   13.2     1e-06    47 Y
+ 59 c59                                 -4.2       4.199      0.364   6700   19.9     1e-06    45 Y
+ 60 c60                                4e-06     1.6e-05    1.1e-06     11   67.6     1e-06    16 n
+ 61 c61                                -2941   3.974e+05   1.57e+05  79749    9.2   9.2e-05    65 Y
+ 62 c62                             -0.00021     1.8e-05   3.21e-06    110   56.8     1e-06    22 Y
+ 63 c63                              -0.2529      0.2534     0.0258   2626   57.0     1e-06    21 Y
+ 64 c64                               -16.51       11.77        1.3   3923    4.6   0.00174    43 Y
+ 65 c65                               -6.361       7.415      0.988   3144    4.3   0.00168    43 Y
+ 66 c66                               -16.42       7.698       1.02   3335    8.1   0.00247    38 Y
+ 67 c67                              -0.3115     -0.2151     0.0123     39   20.5   0.00247    42 Y
+ 68 c68                               -36.51       36.81       4.52   4441    3.1   0.00316    49 Y
+ 69 c69                              -0.3937           0     0.0642     69   50.4   0.00262    25 Y
+ 70 c70                                -1.63       1.509      0.239   3011   18.2  0.000463    41 Y
+ 71 c71                                -4241        7257        518   2313   92.3      1.29     4 Y
+ 72 c72                               -252.7        1943       76.1    926   62.0      1.12    19 Y
+ 73 c73                                -4124        8256        443   1761   95.9      1.67     2 Y
+ 75 c75                            -2.04e+04        2276   1.87e+03   1017   16.9      10.1    41 Y
+ 77 c77                                    0         444       34.2   1229   98.1       0.2     1 n
+
+  constant (unused) columns: 3 of 78: [26, 74, 76]
+
+===== 6. SAMPLE COUNTER =====
+  column 0 (c0) increases by 1 per sample: from 27777 to 140038
+
+===== 7. SPEED vs d(POSITION)/dt PAIRS =====
+  corr between d(col_i)/dt and col_j; slope ~ 1 same units, ~1/60 mm/min vs mm, ~1000 m vs mm
+  pos= 24 c24                  speed= 59 c59                  corr=+1.000 slope=190.6
+  pos= 45 c45                  speed= 59 c59                  corr=+1.000 slope=190.6
+  pos= 38 c38                  speed= 59 c59                  corr=+1.000 slope=190.6
+  pos= 42 c42                  speed= 63 c63                  corr=+1.000 slope=190.5
+  pos= 49 c49                  speed= 63 c63                  corr=+1.000 slope=190.5
+  pos= 28 c28                  speed= 63 c63                  corr=+1.000 slope=190.5
+  pos= 42 c42                  speed= 56 c56                  corr=+1.000 slope=0.8509
+  pos= 49 c49                  speed= 56 c56                  corr=+1.000 slope=0.8509
+  pos= 28 c28                  speed= 56 c56                  corr=+1.000 slope=0.8509
+  pos= 36 c36                  speed= 57 c57                  corr=+1.000 slope=190.9
+  pos= 43 c43                  speed= 57 c57                  corr=+1.000 slope=190.9
+  pos= 22 c22                  speed= 57 c57                  corr=+1.000 slope=190.9
+
+===== 7b. COLUMNS THAT ARE COPIES OF EACH OTHER =====
+  identical: [28, 42, 49]
+  identical: [36, 43]
+  identical: [37, 44]
+  identical: [38, 45]
+  identical: [39, 46]
+  identical: [40, 47]
+  identical: [41, 48]
+
+===== 8. EVENTS =====
+  block events: 553   call events: 384
+  block event keys: ['HFProbeCounter', 'Channel', 'SeekOffset', 'SelectedTool', 'ActiveTool', 'GCode', 'IpoGC', 'ipoReadError', 'laBuf']
+  probe counter: 29410 .. 137498  (samples in matrix: 112262; counter span 108088)
+  samples between blocks: median 12, min 4, max 8420
+  first 10 block events (time s, SeekOffset, tools, laBuf):
+    t=   3.266  seek=16  sel=20 act=20 laBuf=1
+    t=   3.274  seek=18  sel=20 act=20 laBuf=0
+    t=   3.306  seek=18  sel=20 act=20 laBuf=1
+    t=   3.314  seek=18  sel=20 act=20 laBuf=0
+    t=   3.338  seek=18  sel=20 act=20 laBuf=1
+    t=   3.426  seek=19  sel=20 act=20 laBuf=0
+    t=   3.450  seek=19  sel=20 act=20 laBuf=2
+    t=   3.490  seek=20  sel=19 act=20 laBuf=1
+    t=   3.498  seek=74  sel=19 act=20 laBuf=0
+    t=   3.522  seek=76  sel=19 act=20 laBuf=0
+  GCode: 138 distinct values; most common: [('"STOPRE"', 93), ('"WRTPR(\\"GROUP_BEGIN(\\"<<_LEVEL<<\\",\\"<<_NAME<<\\",\\"<<_SP<<\\")\\",1)"', 84), ('"WRTPR(\\"GROUP_END(\\"<<_LEVEL<<\\",\\"<<_SP<<\\")\\",1)"', 72), ('"N4156 IF NOT ACTIVE_M84 AND NOT _TEST GOTOB MMM9"', 36), ('"RET"', 9), ('"N396 _MODE=STEP_OLD FAST=0 _TEST=_SIM OR $P_SEARCH OR $P_ISTEST OR TESTRACK"', 6), ('"N912         SUPA G90 D0 SPOS=0 POS[X]=_X FA[X]=RED_RAPID_SPEED POS[Y]=_Y FA[Y]=RED_RAPID_SPEED POS[Z]=_Z FA[Z"', 6), ('"N800410 SUPA G0 G40 G60 G90 Z=$TC_CARR40[_TC1]-_TOOLL[2]*_FAK1"', 6), ('"WRTPR(\\"SWIVEL(1)\\",1)"', 6), ('"D=$P_TOOL"', 6), ('"WRTPR(\\"SWIVEL(0)\\",1)"', 6), ('"G4 F0"', 6)]
+  IpoGC: 4 distinct values; most common: [('"G0"', 469), ('"G1"', 66), ('"G2"', 14), ('"G3"', 4)]
+  SelectedTool: 3 distinct values; most common: [('1', 205), ('20', 175), ('19', 173)]
+  ActiveTool: 3 distinct values; most common: [('19', 205), ('20', 180), ('1', 168)]
+  saved blocks.csv
+
+Saved overview2.png
+
+Full report: explore_out\report2.txt (send me this file)
