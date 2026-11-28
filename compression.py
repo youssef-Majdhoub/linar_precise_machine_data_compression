@@ -79,12 +79,14 @@ def _fit_segment(kind, scheme, n, ts, vs, accel=None):
 def _grow_segment(
     t, pos, v, kind, scheme, n, start, b, tol_x, vel_tol, x_cursor, accel_full=None
 ):
+    # Minimum length is exactly n samples
     end_min = min(start + n - 1, b)
     if end_min >= b:
         return b
 
     best = end_min
     cur = end_min
+
     while cur < b:
         cur += 1
         ts = t[start : cur + 1]
@@ -133,12 +135,18 @@ def _grow_segment(
 
 
 def compress(
-    t, v, kind, scheme, n, position=None, tol_x=None, vel_tol=None, origin=0.0
+    t,
+    v,
+    kind,
+    scheme,
+    n,
+    position=None,
+    tol_x=None,
+    vel_tol=None,
+    origin=0.0,
+    force_anchor_v=None,
 ):
-    """
-    Build a compressed velocity representation.
-    """
-    # --- Input Validation ---
+    # --- 1. Input Validation ---
     if not isinstance(n, (int, np.integer)):
         raise TypeError("n must be an integer.")
 
@@ -170,7 +178,7 @@ def compress(
         if np.any(vel_tol <= 0):
             raise ValueError("vel_tol must be strictly positive.")
 
-    # --- Setup ---
+    # --- 2. Setup ---
     x0 = float(pos[0]) if pos is not None else 0.0
     t0 = float(t[0])
 
@@ -187,17 +195,21 @@ def compress(
             "n_knots": int(rel.size),
             "n_floats": int(3 + stored_floats(f)),
             "segments": [{"coeffs": f["coeffs"], "tc": f["tc"], "tsc": f["tsc"]}],
+            "anchors": [],
         }
 
-    # --- Splines ---
+    # --- 3. Splines ---
     accel_full = estimate_first_derivative(t, v) if kind == "hermite" else None
     bounds = _split_at_reversals(v)
+
     segments = []
+    anchors_data = []
     x_cursor = x0
 
     for k in range(len(bounds) - 1):
         a, b = bounds[k], bounds[k + 1]
         start = a
+
         while start < b:
             end = _grow_segment(
                 t,
@@ -213,11 +225,13 @@ def compress(
                 x_cursor,
                 accel_full,
             )
+
             ts = t[start : end + 1]
             vs = v[start : end + 1]
             accel_slice = (
                 accel_full[start : end + 1] if accel_full is not None else None
             )
+
             f, rel = _fit_segment(kind, scheme, n, ts, vs, accel_slice)
             abs_idx = start + rel
 
@@ -229,14 +243,32 @@ def compress(
                     else np.gradient(seg["v_knots"], seg["t_knots"])
                 )
 
-            x_cursor = float(integrate(f, np.array([ts[-1]]), ts[0], x_cursor)[0])
+            # --- ANCHOR LOGIC ---
+            if pos is not None:
+                # 1. Stop if we hit tolerance
+                # 2. OR force an anchor if velocity is above threshold (aggressive start)
+                hit_tolerance = end < b
+                high_velocity = (
+                    force_anchor_v is not None and abs(v[end]) > force_anchor_v
+                )
+
+                if hit_tolerance or high_velocity:
+                    anchors_data.append({"t": float(t[end]), "x": float(pos[end])})
+                    x_cursor = float(pos[end])
+                else:
+                    x_cursor = float(
+                        integrate(f, np.array([ts[-1]]), ts[0], x_cursor)[0]
+                    )
+
             segments.append(seg)
             start = end
 
-    n_knots = sum(s["t_knots"].size for s in segments)
-    n_floats = 3  # x0 + t0 + origin
+    # --- 4. Storage Accounting ---
+    n_knots = sum(s["t_knots"].size for s in segments) - max(0, len(segments) - 1)
+    n_floats = 3
     for s in segments:
         n_floats += (3 if kind == "hermite" else 2) * s["t_knots"].size
+    n_floats += 2 * len(anchors_data)
 
     return {
         "kind": kind,
@@ -248,6 +280,7 @@ def compress(
         "n_knots": int(n_knots),
         "n_floats": int(n_floats),
         "segments": segments,
+        "anchors": anchors_data,
     }
 
 
@@ -259,48 +292,61 @@ def compress(
 def decompress(comp, t_query):
     """
     Return (x_hat, v_hat) at t_query.
-    Raises ValueError if t_query is outside the original data window.
+    Snaps to anchor values at segment boundaries to prevent drift.
     """
     tq = np.atleast_1d(np.asarray(t_query, dtype=float))
 
     # Boundary check
     t_start = comp["t0"]
     last_seg = comp["segments"][-1]
-    if "t_knots" in last_seg:
-        t_end = last_seg["t_knots"][-1]
-    else:
-        # Lagrange stores center/scale, not knots. t_end = center + scale.
-        t_end = last_seg["tc"] + last_seg["tsc"]
+    t_end = (
+        last_seg["t_knots"][-1]
+        if "t_knots" in last_seg
+        else last_seg["tc"] + last_seg["tsc"]
+    )
 
     if np.any(tq < t_start - 1e-12) or np.any(tq > t_end + 1e-12):
-        raise ValueError(
-            f"Query times must be within the original window "
-            f"[{t_start:.4f}, {t_end:.4f}]"
-        )
+        raise ValueError(f"Query times out of bounds [{t_start:.4f}, {t_end:.4f}].")
 
     v_hat = np.zeros_like(tq)
-    x0 = comp["x0"]
+    x_hat = np.zeros_like(tq)
+    x_cursor = comp["x0"]
 
     if comp["kind"] == "lagrange":
         s = comp["segments"][0]
         f = {"kind": "lagrange", "coeffs": s["coeffs"], "tc": s["tc"], "tsc": s["tsc"]}
         v_hat[:] = evaluate(f, tq, 0)
-        x_hat = integrate(f, tq, comp["t0"], x0)
+        x_hat = integrate(f, tq, comp["t0"], x_cursor)
         return x_hat, v_hat
 
-    fits = []
-    for s in comp["segments"]:
-        ak = s.get("a_knots")
-        fits.append(fit(comp["kind"], s["t_knots"], s["v_knots"], ak))
+    # Build fits for all spline segments
+    fits = [
+        fit(comp["kind"], s["t_knots"], s["v_knots"], s.get("a_knots"))
+        for s in comp["segments"]
+    ]
+
+    anchors = comp.get("anchors", [])
+    anchor_idx = 0
 
     for si, (s, f) in enumerate(zip(comp["segments"], fits)):
         tk = s["t_knots"]
         left, right = tk[0], tk[-1]
+
+        # Snap to anchor if one exists at this segment boundary
+        while anchor_idx < len(anchors) and anchors[anchor_idx]["t"] <= left + 1e-9:
+            x_cursor = anchors[anchor_idx]["x"]
+            anchor_idx += 1
+
+        # Mask queries that fall within this segment
         mask = ((tq >= left) if si == 0 else (tq > left)) & (tq <= right)
         if mask.any():
             v_hat[mask] = evaluate(f, tq[mask], 0)
+            # Integrate locally within this segment starting from the snapped x_cursor
+            x_hat[mask] = integrate(f, tq[mask], left, x_cursor)
 
-    x_hat = integrate_segmented(fits, tq, comp["t0"], x0, method="analytic")
+        # Advance cursor to the end of this segment for the next one
+        x_cursor = float(integrate(f, np.array([right]), left, x_cursor)[0])
+
     return x_hat, v_hat
 
 
@@ -348,37 +394,56 @@ def compress_to_tolerance(t, position, v, kind, scheme, tol_x, vel_tol, n_range=
                 return comp
         except (ValueError, np.linalg.LinAlgError):
             continue
+        if n > 100:
+            break  # Avoid excessive computation for large n
     return None
 
 
 def compare_all(t, position, v, tol_x, vel_tol):
-    kinds = ["lagrange", "quadratic", "cubic", "cubic_nak", "hermite"]
-    schemes = ["chebyshev", "d1max", "d2max"]
+    configs = [
+        # Aggressive anchoring at v > 0.01
+        ("cubic_nak", "d1max", 8, 0.01),
+        ("cubic_nak", "d2max", 8, 0.01),
+        ("cubic_nak", "d2max", 12, 0.01),
+        ("cubic_nak", "d2max", 16, 0.01),
+    ]
     results = []
 
     header = (
-        f"{'kind':<11}{'scheme':<12}{'n':>3}{'knots':>7}{'floats':>8}"
-        f"{'ratio':>7}{'err_x/tol':>11}{'err_v/tol':>11}{'amp':>7}"
+        f"{'kind':<11}{'scheme':<12}{'n':>3}{'anchors':>8}{'knots':>7}{'floats':>8}"
+        f"{'ratio':>7}{'err_x/tol':>11}{'err_v/tol':>11}  status"
     )
     print(header)
     print("-" * len(header))
 
-    for kind in kinds:
-        for scheme in schemes:
-            comp = compress_to_tolerance(t, position, v, kind, scheme, tol_x, vel_tol)
-            if comp is None:
-                print(
-                    f"{kind:<11}{scheme:<12}{'-':>3}{'-':>7}{'-':>8}{'-':>7}{'FAILED':>11}{'-':>11}{'-':>7}"
-                )
-                continue
-            m = comp["metrics"]
+    for kind, scheme, n, force_v in configs:
+        try:
+            comp = compress(
+                t,
+                v,
+                kind,
+                scheme,
+                n,
+                position=position,
+                tol_x=tol_x,
+                vel_tol=vel_tol,
+                force_anchor_v=force_v,
+            )
+            m = _evaluate_compression(comp, t, position, v, tol_x, vel_tol)
+            comp["metrics"] = m
             ratio = t.size / max(comp["n_knots"], 1)
+            status = "OK" if m["ok"] else "FAIL"
+
+            n_anchors = len(comp.get("anchors", []))
             print(
-                f"{kind:<11}{scheme:<12}{comp['n']:>3}{comp['n_knots']:>7}"
-                f"{comp['n_floats']:>8}{ratio:>6.1f}x{m['err_x']/tol_x:>11.3f}"
-                f"{m['err_v']:>11.3f}{m['amp']:>7.3f}"
+                f"{kind:<11}{scheme:<12}{n:>3}{n_anchors:>8}{comp['n_knots']:>7}"
+                f"{comp['n_floats']:>8}{ratio:>6.1f}x{m['err_x']/tol_x:>11.2e}"
+                f"{m['err_v']:>11.2e}  {status}"
             )
             results.append((kind, scheme, comp))
+        except Exception as e:
+            print(f"{kind:<11}{scheme:<12}{n:>3}  ERROR: {str(e)}")
+
     return results
 
 
@@ -404,54 +469,85 @@ if __name__ == "__main__":
 
     velocity_tol = compute_velocity_tolerance(velocity)
 
-    # 1. Compress with origin persistence
-    # We pass origin_mm so the compressed object is self-contained for absolute decoding
+    # Run compression
     results = compare_all(time, position_rel, velocity, EPS_X_MM, velocity_tol)
 
     if results:
-        best = min(results, key=lambda r: (r[2]["n_floats"], r[2]["metrics"]["amp"]))
+        best = min(results, key=lambda r: r[2]["metrics"]["err_x"])
         kind, scheme, comp = best
+        m = comp["metrics"]
 
-        # 2. Decompress (returns relative position)
         xh_rel, vh = decompress(comp, time)
 
-        # 3. Convert to absolute using the origin NOW STORED in the comp object
+        # Convert to absolute
         xh_abs = xh_rel + comp["origin"]
         pos_abs = position_rel + comp["origin"]
 
-        fig, (axp, axv) = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
+        fig, (axp, axv, ax_raw) = plt.subplots(3, 1, figsize=(11, 10), sharex=True)
 
-        axp.plot(time, pos_abs, lw=0.8, color="0.4", label="original absolute")
+        # 1. Position Fit
+        axp.plot(time, pos_abs, lw=1.0, color="black", label="True Position")
         axp.plot(
             time,
             xh_abs,
             "--",
             lw=1.2,
-            label=f"decompressed ({kind}/{scheme}, {comp['n_knots']} knots, A={comp['metrics']['amp']:.2f})",
+            color="tab:blue",
+            label=f"{kind}/{scheme} (n={comp['n']}, {comp['n_knots']} knots, {len(comp['anchors'])} anchors)",
         )
         axp.fill_between(
             time,
             pos_abs - EPS_X_MM,
             pos_abs + EPS_X_MM,
-            alpha=0.15,
+            alpha=0.2,
+            color="tab:blue",
             label="tolerance",
         )
         axp.set_ylabel("Absolute position (mm)")
+        status_str = "PASSED" if m["ok"] else "FAILED"
         axp.set_title(
-            f"Best compression: integrated position (floats={comp['n_floats']})"
+            f"Position Integration: {status_str} | err_x/tol = {m['err_x']/EPS_X_MM:.1f}x"
         )
-        axp.legend()
-        axp.grid(True)
 
-        axv.plot(time, velocity, lw=0.8, color="0.4")
-        axv.plot(time, vh, "--", lw=1.2)
+        # Move legend outside/above so it doesn't cover data
+        axp.legend(loc="upper right", bbox_to_anchor=(1.0, 1.0), framealpha=0.9)
+        axp.grid(True, alpha=0.5)
+
+        # 2. Velocity Fit
+        axv.plot(time, velocity, lw=1.0, color="black", label="True Velocity")
+        axv.plot(time, vh, "--", lw=1.2, color="tab:blue", label="Spline Velocity")
         axv.fill_between(
-            time, velocity - velocity_tol, velocity + velocity_tol, alpha=0.15
+            time,
+            velocity - velocity_tol,
+            velocity + velocity_tol,
+            alpha=0.2,
+            color="tab:blue",
+            label="tolerance",
         )
         axv.set_ylabel("Velocity (mm/s)")
-        axv.set_xlabel("time (s)")
-        axv.grid(True)
-        axv.set_title("Velocity fit")
+        axv.legend(loc="lower right", framealpha=0.9)
+        axv.grid(True, alpha=0.5)
+
+        # 3. Raw Integration vs Original Position
+        dt = np.diff(time)
+        v_mid = 0.5 * (velocity[1:] + velocity[:-1])
+        x_raw = np.zeros_like(time)
+        x_raw[1:] = np.cumsum(v_mid * dt)
+        x_raw_abs = x_raw + comp["origin"]
+
+        ax_raw.plot(time, pos_abs, lw=1.0, color="black", label="True Position")
+        ax_raw.plot(
+            time, x_raw_abs, "-", lw=1.2, color="red", label="Raw CSV Velocity Integral"
+        )
+        ax_raw.set_ylabel("Absolute position (mm)")
+        ax_raw.set_xlabel("time (s)")
+        ax_raw.set_title(
+            "Data Consistency Check: Notice how the raw integral drifts due to CSV noise"
+        )
+
+        # Move legend to lower left so it doesn't cover the spike
+        ax_raw.legend(loc="lower right", framealpha=0.9)
+        ax_raw.grid(True, alpha=0.5)
 
         fig.tight_layout()
         plt.show()
